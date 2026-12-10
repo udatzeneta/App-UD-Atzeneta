@@ -68,9 +68,10 @@ export async function resolveVeoUrl(url: string): Promise<string> {
     const data = await res.json();
     
     if (data.status === 'success' && data.data?.image?.url) {
-      const imgUrl = data.data.image.url;
-      if (imgUrl.includes('c.veocdn.com') && imgUrl.endsWith('thumbnail.jpg')) {
-        return imgUrl.replace('thumbnail.jpg', 'video.mp4');
+      const imgUrl: string = data.data.image.url;
+      const cleanImgUrl = imgUrl.split('?')[0];
+      if (cleanImgUrl.includes('c.veocdn.com') && cleanImgUrl.endsWith('thumbnail.jpg')) {
+        return cleanImgUrl.replace('thumbnail.jpg', 'video.mp4');
       }
     }
   } catch (err) {
